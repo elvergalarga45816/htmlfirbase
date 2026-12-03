@@ -1,0 +1,494 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firebase | Desarrollo Web</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+/* ENCABEZADO */
+header {
+    min-height: 350px;
+    background: linear-gradient(135deg, #111827, #292524, #78350f);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+header h1 {
+    font-size: 55px;
+    color: #fbbf24;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+header p {
+    font-size: 19px;
+    color: #e2e8f0;
+    max-width: 650px;
+}
+
+/* NAVEGACIÓN */
+nav {
+    background: #1e293b;
+    padding: 18px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #f59e0b;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #fbbf24;
+}
+
+/* CONTENEDOR */
+.contenedor {
+    max-width: 1150px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+/* SECCIONES */
+section {
+    background: #1e293b;
+    padding: 35px;
+    margin-bottom: 35px;
+    border-radius: 18px;
+    border: 1px solid #334155;
+    box-shadow: 0 8px 25px rgba(0,0,0,.25);
+    transition: .3s;
+}
+
+section:hover {
+    border-color: #f59e0b;
+    transform: translateY(-3px);
+}
+
+h2 {
+    color: #fbbf24;
+    font-size: 29px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #f59e0b;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* IMÁGENES */
+.imagen {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.imagen img {
+    width: 100%;
+    max-width: 650px;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 15px;
+    padding: 10px;
+    background: #f8fafc;
+    transition: .4s;
+}
+
+.imagen img:hover {
+    transform: scale(1.03);
+}
+
+/* TARJETAS */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.tarjeta {
+    background: #0f172a;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #334155;
+    transition: .3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    border-color: #fbbf24;
+    box-shadow: 0 8px 20px rgba(245,158,11,.12);
+}
+
+.tarjeta h3 {
+    font-size: 19px;
+}
+
+/* LISTAS */
+ul {
+    margin-left: 25px;
+    color: #cbd5e1;
+}
+
+li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+/* ETIQUETAS */
+.etiqueta {
+    display: inline-block;
+    background: #78350f;
+    color: #fef3c7;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin: 5px;
+}
+
+/* CONCLUSION */
+.conclusion {
+    background: linear-gradient(135deg, #78350f, #1e293b);
+    border: 1px solid #f59e0b;
+}
+
+/* PIE DE PAGINA */
+footer {
+    background: #020617;
+    text-align: center;
+    padding: 30px;
+    border-top: 2px solid #f59e0b;
+}
+
+footer p {
+    text-align: center;
+    margin: 0;
+    color: #94a3b8;
+}
+
+/* RESPONSIVE */
+@media(max-width: 650px) {
+    header h1 {
+        font-size: 36px;
+    }
+
+    nav {
+        position: relative;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    section {
+        padding: 22px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>FIREBASE</h1>
+    <p>Descubre la plataforma de Google que facilita la creación,
+    administración y desarrollo de aplicaciones web y móviles.</p>
+</header>
+
+<nav>
+    <a href="#que-es">¿Qué es?</a>
+    <a href="#funciones">Funciones</a>
+    <a href="#tecnologias">Tecnologías</a>
+    <a href="#requisitos">Requisitos</a>
+    <a href="#ventajas">Ventajas</a>
+</nav>
+
+<div class="contenedor">
+
+    <!-- QUE ES FIREBASE -->
+    <section id="que-es">
+        <h2>01. ¿Qué es Firebase?</h2>
+
+        <p>
+            Firebase es una plataforma de desarrollo de aplicaciones
+            creada por Google. Proporciona herramientas y servicios
+            que permiten a los programadores crear aplicaciones web
+            y móviles de manera más sencilla, sin tener que construir
+            toda la infraestructura desde cero.
+        </p>
+
+        <p>
+            Su objetivo principal es facilitar tareas como almacenar
+            información, administrar usuarios, enviar notificaciones
+            y alojar aplicaciones en internet.
+        </p>
+
+        <div class="imagen">
+            <img src="base1.png" alt="Firebase">
+        </div>
+    </section>
+
+    <!-- FUNCIONES -->
+    <section id="funciones">
+        <h2>02. ¿Qué se puede hacer con Firebase?</h2>
+
+        <p>
+            Firebase ofrece diferentes servicios que ayudan a desarrollar
+            proyectos tecnológicos. Entre sus principales funciones están:
+        </p>
+
+        <div class="tarjetas">
+
+            <div class="tarjeta">
+                <h3>Base de datos</h3>
+                <p>
+                    Permite almacenar, consultar y modificar datos
+                    de una aplicación mediante Firestore o Realtime Database.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Autenticación</h3>
+                <p>
+                    Permite registrar usuarios e iniciar sesión
+                    utilizando correo electrónico y otros proveedores.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Hosting</h3>
+                <p>
+                    Permite publicar sitios y aplicaciones web
+                    para que estén disponibles en internet.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Almacenamiento</h3>
+                <p>
+                    Permite guardar imágenes, videos, documentos
+                    y diferentes tipos de archivos.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Notificaciones</h3>
+                <p>
+                    Permite enviar notificaciones y mensajes
+                    a los usuarios de una aplicación.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Análisis</h3>
+                <p>
+                    Permite obtener estadísticas sobre el uso
+                    y comportamiento de los usuarios.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Cloud Functions</h3>
+                <p>
+                    Permite ejecutar código en la nube cuando
+                    ocurre un evento sin administrar servidores.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Monitoreo</h3>
+                <p>
+                    Ayuda a detectar errores y analizar
+                    el rendimiento de las aplicaciones.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="imagen">
+            <img src="base2.png" alt="Servicios de Firebase">
+        </div>
+    </section>
+
+    <!-- TECNOLOGIAS -->
+    <section id="tecnologias">
+        <h2>03. ¿Qué tecnologías y frameworks utiliza?</h2>
+
+        <p>
+            Firebase es compatible con diferentes lenguajes de programación
+            y frameworks. Esto permite utilizarlo en distintos tipos
+            de proyectos y aplicaciones.
+        </p>
+
+        <h3>Lenguajes de programación</h3>
+
+        <div>
+            <span class="etiqueta">JavaScript</span>
+            <span class="etiqueta">TypeScript</span>
+            <span class="etiqueta">Java</span>
+            <span class="etiqueta">Kotlin</span>
+            <span class="etiqueta">Swift</span>
+            <span class="etiqueta">Dart</span>
+        </div>
+
+        <br>
+
+        <h3>Frameworks y plataformas compatibles</h3>
+
+        <div>
+            <span class="etiqueta">React</span>
+            <span class="etiqueta">Angular</span>
+            <span class="etiqueta">Vue.js</span>
+            <span class="etiqueta">Flutter</span>
+            <span class="etiqueta">Android</span>
+            <span class="etiqueta">iOS</span>
+        </div>
+
+        <br>
+
+        <p>
+            Firebase proporciona SDK (kits de desarrollo de software)
+            para conectar las aplicaciones con sus servicios.
+            No es necesario utilizar todas estas tecnologías;
+            cada proyecto utiliza las que necesita.
+        </p>
+    </section>
+
+    <!-- REQUISITOS -->
+    <section id="requisitos">
+        <h2>04. ¿Qué requisitos se necesitan para utilizar Firebase?</h2>
+
+        <p>
+            Para comenzar a utilizar Firebase no se necesita una computadora
+            con características especiales. Sin embargo, se requieren
+            algunos elementos básicos:
+        </p>
+
+        <ul>
+            <li>Una computadora con conexión a internet.</li>
+            <li>Una cuenta de Google.</li>
+            <li>Un navegador actualizado.</li>
+            <li>Acceder a la consola de Firebase.</li>
+            <li>Crear un proyecto en Firebase.</li>
+            <li>Un editor de código como Visual Studio Code.</li>
+            <li>Conocimientos básicos de programación.</li>
+            <li>Instalar el SDK correspondiente al proyecto.</li>
+        </ul>
+
+        <h3>Herramientas adicionales</h3>
+
+        <p>
+            Dependiendo del proyecto, también se pueden necesitar
+            Node.js, Firebase CLI y herramientas específicas
+            para Android, iOS o Flutter.
+        </p>
+    </section>
+
+    <!-- VENTAJAS -->
+    <section id="ventajas">
+        <h2>05. Ventajas de Firebase</h2>
+
+        <div class="tarjetas">
+
+            <div class="tarjeta">
+                <h3>Fácil de utilizar</h3>
+                <p>
+                    Cuenta con herramientas que facilitan
+                    el desarrollo de aplicaciones.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Almacenamiento en la nube</h3>
+                <p>
+                    Permite guardar información y acceder
+                    a ella mediante internet.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Integración</h3>
+                <p>
+                    Se puede conectar con diferentes lenguajes
+                    y frameworks.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Escalabilidad</h3>
+                <p>
+                    Ofrece servicios que pueden adaptarse
+                    al crecimiento de una aplicación.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section class="conclusion">
+        <h2>06. Conclusión</h2>
+
+        <p>
+            Firebase es una plataforma muy importante en el desarrollo
+            de aplicaciones modernas, ya que proporciona herramientas
+            para administrar usuarios, almacenar información, enviar
+            notificaciones y publicar proyectos en internet.
+        </p>
+
+        <p>
+            Gracias a sus diferentes servicios, los desarrolladores
+            pueden ahorrar tiempo y concentrarse más en las funciones
+            de sus aplicaciones. Es una opción útil tanto para proyectos
+            escolares como para aplicaciones profesionales.
+        </p>
+    </section>
+
+</div>
+
+<footer>
+    <p>FIREBASE | Investigación sobre desarrollo de aplicaciones</p>
+    <p>HTML5 · CSS3 · Firebase</p>
+</footer>
+
+</body>
+</html>
+```
